@@ -501,16 +501,19 @@ th { color: var(--muted); font-weight: 600; }
       checkTitle: 'الفحص اليومي', checkSub: 'دقيقة واحدة كل صباح، ومرة ثانية مساءً في الأيام الحارة.',
       baseline: 'الوزن المعتاد', wToday: 'وزن اليوم (كغ)',
       q: { dizzy: 'دوخة عند الوقوف', lowFluids: 'شرب أقل من المعتاد', lessUrine: 'تبول أقل من المعتاد', vomDia: 'قيء أو إسهال', fever: 'حمّى', confusion: 'تشوش أو إغماء' },
-      bp: 'ضغط الدم (اختياري، بجهاز بلوتوث)', lying: 'مستلقيًا', standing: 'واقفًا بعد دقيقة', save: 'احفظ الفحص', saved: 'تم حفظ الفحص',
+      bp: 'ضغط الدم والنبض (اختياري، بجهاز الضغط أو الساعة الذكية)', lying: 'مستلقيًا', standing: 'واقفًا بعد دقيقة', save: 'احفظ الفحص', saved: 'تم حفظ الفحص',
       urineNote: 'لا نعتمد على لون البول، فهو غير موثوق لتقييم الجفاف عند كبار السن.',
       boardTitle: 'قائمة الاتصال اليوم', boardSub: 'مركز رعاية أولية (وهمي) · مرتبة حسب الأولوية',
       all: 'الكل', needCall: 'يحتاج اتصالًا', why2: 'الأسباب', review: 'مراجعة مقترحة · القرار للصيدلي',
       revAmber: 'متابعة فقط؛ لا يُقترح تغيير دواء.', revPending: 'لم يُجرَ الفحص اليومي؛ اتصل للاطمئنان.', revGreen: 'لا إجراء.',
       revEmerg: 'نُصحت الأسرة بالاتصال بالإسعاف 997؛ تابع الحالة.', revTriple: 'الأولوية: مراجعة هذه التركيبة، والنظر في إيقاف المسكّن NSAID.',
       call: 'تم الاتصال', calledAt: 'اتُّصل الساعة ', open: 'افتح عرض الأسرة', yrs: ' سنة',
-      foot: 'نسخة عرض ببيانات وهمية لمسابقة ميداثون 2026. ليست للاستخدام السريري. الإصدار 1.3 (3 نوفمبر 2026).',
+      foot: 'نسخة عرض ببيانات وهمية لمسابقة ميداثون 2026. ليست للاستخدام السريري. الإصدار 1.4 (2 ديسمبر 2026).',
       liveSrc: 'توقعات حية من Open-Meteo · تحديث ', liveFail: 'تعذّر جلب التوقعات الحية؛ المعروض متوسط العظمى المعتاد لهذا الشهر (2016–2025)', liveWait: 'جارٍ جلب التوقعات الحية…',
       tryHot: 'حرّك المؤشر لتجربة يوم أشد حرارة', pulse: 'النبض (نبضة/دقيقة)',
+      watchBtn: 'اقرأ النبض من الساعة الذكية', watchNote: 'يعمل في متصفح كروم على أندرويد أو الكمبيوتر مع الساعات التي تبث النبض عبر بلوتوث (فعّل بث النبض في الساعة). على الآيفون، أو إذا لم تتصل الساعة، اكتب النبض وقت الراحة كما يظهر في الساعة.',
+      watchNoBt: 'هذا المتصفح لا يدعم الاتصال بالساعة عبر بلوتوث. اكتب النبض كما يظهر في الساعة.', watchPick: 'اختر ساعتك من القائمة…', watchReading: 'جارٍ قراءة النبض، ابقَ جالسًا…',
+      watchGot: (n) => 'قُرئ النبض: ' + n + ' نبضة/دقيقة. راجعه ثم احفظ الفحص.', watchCancel: 'لم تُختر ساعة.', watchFail: 'تعذّرت القراءة. فعّل بث النبض في الساعة أو اكتب الرقم بنفسك.',
       ahead: (d, t, pre) => 'تنبيه مسبق: ' + d + ' يوم شديد الحرارة (<bdi dir="ltr">' + t + '°</bdi>). ' + (pre ? 'سيراجع الصيدلي أدويتك قبله.' : 'أجرِ الفحص صباحًا ومساءً وابقَ في مكان بارد.'),
       replayOn: 'أعِد موجة حر حقيقية مسجّلة', replayOff: 'العودة إلى التوقعات الحية', replaySrc: (c, d) => 'إعادة لدرجات عظمى مسجّلة في محطة ' + c + '، ' + d,
       revPre: (d) => 'مراجعة قبل الحر (' + d + ' يوم شديد الحرارة): راجع خطة أيام المرض مع الأسرة.',
@@ -549,16 +552,19 @@ th { color: var(--muted); font-weight: 600; }
       checkTitle: 'Daily check', checkSub: 'One minute each morning, and again in the evening on hot days.',
       baseline: 'Usual weight', wToday: "Today's weight (kg)",
       q: { dizzy: 'Dizzy on standing', lowFluids: 'Drinking less than usual', lessUrine: 'Passing less urine', vomDia: 'Vomiting or diarrhoea', fever: 'Fever', confusion: 'Confusion or fainting' },
-      bp: 'Blood pressure (optional, Bluetooth cuff)', lying: 'Lying down', standing: 'Standing, after 1 min', save: 'Save check', saved: 'Check saved',
+      bp: 'Blood pressure and pulse (optional, BP cuff or smartwatch)', lying: 'Lying down', standing: 'Standing, after 1 min', save: 'Save check', saved: 'Check saved',
       urineNote: 'Urine colour is not used: it is unreliable for judging hydration in older adults.',
       boardTitle: "Today's call list", boardSub: 'Primary-care centre (fictional) · sorted by priority',
       all: 'All', needCall: 'Needs a call', why2: 'Reasons', review: 'Suggested review · pharmacist decides',
       revAmber: 'Monitor only; no medicine change suggested.', revPending: 'Daily check not done; call to check in.', revGreen: 'No action.',
       revEmerg: 'Family advised to call 997; follow up.', revTriple: 'Priority: review this combination; consider stopping the NSAID.',
       call: 'Mark called', calledAt: 'Called at ', open: 'Open family view', yrs: ' yrs',
-      foot: 'Demo with fictional data for MEDATHON 2026. Not for clinical use. Version 1.3 (3 Nov 2026).',
+      foot: 'Demo with fictional data for MEDATHON 2026. Not for clinical use. Version 1.4 (2 Dec 2026).',
       liveSrc: 'Live forecast from Open-Meteo · updated ', liveFail: 'Live forecast unavailable; showing this month’s typical high (2016–2025)', liveWait: 'Loading live forecast…',
       tryHot: 'move the slider to try a hotter day', pulse: 'Pulse (beats/min)',
+      watchBtn: 'Read pulse from smartwatch', watchNote: 'Works in Chrome on Android or a computer with watches that broadcast heart rate over Bluetooth (turn on heart-rate broadcast on the watch). On iPhone, or if the watch does not connect, type the resting pulse shown on the watch.',
+      watchNoBt: 'This browser cannot connect to a watch over Bluetooth. Type the pulse shown on the watch.', watchPick: 'Choose your watch from the list…', watchReading: 'Reading the pulse; stay seated…',
+      watchGot: (n) => 'Pulse read: ' + n + '/min. Check it, then save the check.', watchCancel: 'No watch was chosen.', watchFail: 'Could not read the watch. Turn on heart-rate broadcast on the watch, or type the number.',
       ahead: (d, t, pre) => 'Heads-up: ' + d.toLowerCase() + ' is a very hot day (<bdi dir="ltr">' + t + '°</bdi>). ' + (pre ? 'Your pharmacist will review your medicines before it.' : 'Do the check morning and evening and stay cool.'),
       replayOn: 'Replay a real recorded heat spell', replayOff: 'Back to the live forecast', replaySrc: (c, d) => 'Replay of recorded highs, ' + c + ' station, ' + d,
       revPre: (d) => 'Pre-heat review (' + d.toLowerCase() + ' is a very hot day): go over the sick-day plan with the family.',
@@ -684,7 +690,9 @@ th { color: var(--muted); font-weight: 600; }
       '<div class="toggles">' + ['dizzy', 'lowFluids', 'lessUrine', 'vomDia', 'fever', 'confusion'].map(tog).join('') + '</div>' +
       '<fieldset><legend>' + l.bp + '</legend><div class="bp"><div class="field">' + l.lying + ' ' + num('bpLS', c.bpLyingSys) + '/' + num('bpLD', c.bpLyingDia) + '</div>' +
       '<div class="field">' + l.standing + ' ' + num('bpSS', c.bpStandSys) + '/' + num('bpSD', c.bpStandDia) + '</div>' +
-      '<div class="field"><label for="pulse">' + l.pulse + '</label> ' + num('pulse', c.pulse) + '</div></div></fieldset>' +
+      '<div class="field"><label for="pulse">' + l.pulse + '</label> ' + num('pulse', c.pulse) + '</div></div>' +
+      '<div class="stack" style="gap:6px;margin-top:10px"><div class="row"><button class="btn ghost" type="button" id="watchBtn"><span aria-hidden="true">⌚</span> ' + l.watchBtn + '</button>' +
+      '<span id="watchMsg" class="small" role="status" aria-live="polite"></span></div><p class="small muted">' + l.watchNote + '</p></div></fieldset>' +
       '<p class="small muted">' + l.urineNote + '</p><div class="row"><button class="btn" type="submit">' + l.save + '</button></div></form></div>';
   }
 
@@ -730,9 +738,9 @@ th { color: var(--muted); font-weight: 600; }
     const ar = state.lang === 'ar';
     const rows = ar ? [
       ['وزن أقل من المعتاد بـ 1.5–3%', '2'], ['وزن أقل بـ 3% أو أكثر', '3'], ['دوخة عند الوقوف', '2'], ['هبوط الضغط عند الوقوف (≥20/10)', '2'],
-      ['قيء أو إسهال', '3'], ['شرب أقل · تبول أقل · حمّى', '1 لكل منها'], ['نبض ≥ 100 وقت الراحة (من جهاز الضغط)', '2'], ['تشوش أو إغماء', 'طارئ مباشرةً']] : [
+      ['قيء أو إسهال', '3'], ['شرب أقل · تبول أقل · حمّى', '1 لكل منها'], ['نبض ≥ 100 وقت الراحة (من جهاز الضغط أو الساعة الذكية)', '2'], ['تشوش أو إغماء', 'طارئ مباشرةً']] : [
       ['Weight 1.5–3% below usual', '2'], ['Weight 3% or more below usual', '3'], ['Dizzy on standing', '2'], ['BP drop on standing (≥20/10)', '2'],
-      ['Vomiting or diarrhoea', '3'], ['Drinking less · less urine · fever', '1 each'], ['Resting pulse ≥ 100 (from the BP cuff)', '2'], ['Confusion or fainting', 'Emergency at once']];
+      ['Vomiting or diarrhoea', '3'], ['Drinking less · less urine · fever', '1 each'], ['Resting pulse ≥ 100 (from the BP cuff or smartwatch)', '2'], ['Confusion or fainting', 'Emergency at once']];
     const t = (a, b) => ar ? a : b;
     return '<div class="how">' +
       '<div class="card stack"><h2>' + t('ثلاثة مدخلات، قرار واحد', 'Three inputs, one decision') + '</h2>' +
@@ -747,6 +755,10 @@ th { color: var(--muted); font-weight: 600; }
       '<li class="st-emergency"><b style="color:var(--st-ink, var(--st))">' + t('طارئ', 'Emergency') + '</b>: ' + t('تشوش أو إغماء، أو قيء/إسهال مع الليثيوم. الاتصال بالإسعاف 997.', 'confusion or fainting, or vomiting/diarrhoea on lithium. Call 997.') + '</li>' +
       '<li class="st-green"><b style="color:var(--st-ink, var(--st))">' + t('أخضر', 'Green') + '</b>: ' + t('غير ذلك. نصائح الحر العامة.', 'otherwise. General heat advice.') + '</li></ul>' +
       '<p class="small muted">' + t('حدود الحرارة هي المئين 90 و95 و97.5 لدرجة الحرارة العظمى في كل مدينة (محطات الأرصاد 2021–2025)، وتُعاد معايرتها كل سنة. باقي العتبات ستُراجع مع الصيادلة قبل أي تجربة.', 'Heat cut-offs are each city\'s 90th, 95th and 97.5th percentile of daily maximum temperature (station data 2021–2025), recalibrated every year. Other thresholds will be reviewed with pharmacists before any pilot.') + '</p></div>' +
+      '<div class="card stack"><h3>' + t('الاستخدامات', 'Uses') + '</h3><ul class="actions">' +
+      '<li>' + t('<b>في البيت:</b> كبار السن الذين يتناولون أدوية تزيد خطر الحر، في المدن الحارة طوال الصيف، مع الأسرة وصيدلي مركز الرعاية الأولية.', '<b>At home:</b> older adults on medicines that raise heat risk, in hot cities through the summer, with the family and the primary-care pharmacist.') + '</li>' +
+      '<li>' + t('<b>موسم الحج:</b> موجَّه للحجاج من كبار السن ومن يتناولون أدوية حساسة للحرارة، للوقاية من الإجهاد الحراري، فالمشي والوقوف طويلًا تحت الشمس في المشاعر يرفعان خطره. يتابع التطبيق حرارة مكة المكرمة يومًا بيوم، ويعطي الحاج ومرافقه والفريق الصحي للحملة لونًا واحدًا كل يوم.', '<b>Hajj season:</b> aimed at older pilgrims and pilgrims on heat-sensitive medicines, to prevent heat stress, since long walks and long standing in the sun at the holy sites raise its risk. The app follows the heat in Makkah day by day and gives the pilgrim, the companion and the campaign\'s health team one colour a day.') + '</li>' +
+      '<li>' + t('<b>الساعة الذكية:</b> يقرأ التطبيق النبض من الساعة عبر بلوتوث ويضعه في الفحص اليومي، فيُحتسب النبض ≥ 100 وقت الراحة دون جهاز ضغط. قراءة الساعة تقريبية، وعند الشك يُقاس النبض باليد.', '<b>Smartwatch:</b> the app reads the pulse from the watch over Bluetooth and puts it in the daily check, so a resting pulse of 100 or more counts without a BP cuff. Watch readings are approximate; when in doubt, take the pulse by hand.') + '</li></ul></div>' +
       '<div class="card stack"><h3>' + t('مبادئ السلامة', 'Safety principles') + '</h3><ul class="actions">' +
       '<li>' + t('التطبيق لا يوقف أي دواء بنفسه، والقرار للصيدلي أو الطبيب.', 'The app never stops a medicine; the pharmacist or doctor decides.') + '</li>' +
       '<li>' + t('الاقتراحات للصيدلي مأخوذة من إرشادات «أيام المرض» المنشورة.', 'Suggestions to the pharmacist follow published sick-day guidance.') + '</li>' +
@@ -767,6 +779,44 @@ th { color: var(--muted); font-weight: 600; }
   }
 
   let toastTimer = null;
+  async function readWatch() {
+    const l = L(); const msg = $('watchMsg'); const btn = $('watchBtn');
+    const say = (s) => { if (msg) msg.textContent = s; };
+    if (!navigator.bluetooth || !navigator.bluetooth.requestDevice) { say(l.watchNoBt); return; }
+    let dev;
+    try {
+      say(l.watchPick);
+      dev = await navigator.bluetooth.requestDevice({ filters: [{ services: ['heart_rate'] }] });
+      if (btn) btn.disabled = true;
+      say(l.watchReading);
+      const server = await dev.gatt.connect();
+      const ch = await (await server.getPrimaryService('heart_rate')).getCharacteristic('heart_rate_measurement');
+      const vals = [];
+      await new Promise((resolve, reject) => {
+        let timer;
+        const on = (e) => {
+          const v = e.target.value; const bpm = (v.getUint8(0) & 1) ? v.getUint16(1, true) : v.getUint8(1);
+          if (bpm >= 30 && bpm <= 220) vals.push(bpm);
+          if (vals.length >= 8) done();
+        };
+        const done = () => { clearTimeout(timer); ch.removeEventListener('characteristicvaluechanged', on); resolve(); };
+        timer = setTimeout(done, 12000);
+        ch.addEventListener('characteristicvaluechanged', on);
+        ch.startNotifications().catch((er) => { clearTimeout(timer); reject(er); });
+      });
+      try { await ch.stopNotifications(); } catch (er) {}
+      if (!vals.length) throw new Error('no-data');
+      vals.sort((a, b) => a - b);
+      const bpm = vals[Math.floor(vals.length / 2)];
+      const f = $('pulse'); if (f) f.value = bpm;
+      say(l.watchGot(bpm));
+    } catch (er) {
+      say(er && er.name === 'NotFoundError' ? l.watchCancel : l.watchFail);
+    } finally {
+      try { if (dev && dev.gatt && dev.gatt.connected) dev.gatt.disconnect(); } catch (er) {}
+      if (btn) btn.disabled = false;
+    }
+  }
   function toast(msg) { const t = $('toast'); t.textContent = msg; t.hidden = false; clearTimeout(toastTimer); toastTimer = setTimeout(() => { t.hidden = true; }, 2200); }
   const hhmm = () => { const d = new Date(); return String(d.getHours()).padStart(2, '0') + ':' + String(d.getMinutes()).padStart(2, '0'); };
 
@@ -779,6 +829,7 @@ th { color: var(--muted); font-weight: 600; }
     if (b.dataset.go) { state.tab = b.dataset.go; render(); return; }
     if (b.dataset.rm) { const p = P(); if (p.meds.length > 1) { p.meds = p.meds.filter((m) => m !== b.dataset.rm); render(); } return; }
     if (b.id === 'replayBtn') { state.replay = !state.replay; state.userTemp = false; state.temp = baseFc()[0]; render(); return; }
+    if (b.id === 'watchBtn') { readWatch(); return; }
     if (b.id === 'addBtn') { const s = $('addSel'); if (s && s.value) { P().meds.push(s.value); render(); } return; }
     if (b.dataset.filter) { state.filter = b.dataset.filter; render(); return; }
     if (b.dataset.call) { state.called[b.dataset.call] = hhmm(); const cp = state.patients.find((x) => x.id === b.dataset.call); if (cp && E.medProfile(cp.meds).combo) cp.comboReviewed = true; render(); return; }

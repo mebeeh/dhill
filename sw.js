@@ -1,5 +1,5 @@
 /* Dhill: offline shell. The app page and its icons are cached; the live forecast always goes to the network. */
-const CACHE = 'dhill-v1.3-1';
+const CACHE = 'dhill-v1.4-1';
 const SHELL = ['/', '/manifest.webmanifest', '/icons/icon-192.png', '/icons/icon-512.png', '/icons/icon-maskable-512.png', '/icons/apple-touch-icon.png', '/icons/favicon-32.png'];
 self.addEventListener('install', (e) => { e.waitUntil(caches.open(CACHE).then((c) => c.addAll(SHELL)).then(() => self.skipWaiting())); });
 self.addEventListener('activate', (e) => {

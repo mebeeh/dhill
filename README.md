@@ -2,7 +2,7 @@
 
 MEDATHON 2026 · Team **Dhill Team** · code **MED-7DPNRE** · Track 4 (out-of-hospital care)
 
-**Live MVP:** https://dhill.pages.dev (version 1.3, 3 Nov 2026; Arabic and English; fictional patients only)
+**Live MVP:** https://dhill.pages.dev (version 1.4, 2 Dec 2026; Arabic and English; fictional patients only). Version 1.4 adds pulse reading from a smartwatch and the Hajj-season use; the rule engine is unchanged from v1.3.
 
 **Demo video (78 s):** https://dhill.pages.dev/media/dhill-demo-v1.3.mp4. The same file is also in [`media/`](media/).
 
@@ -14,7 +14,7 @@ Dhill combines three things that existing tools keep apart:
 
 1. **The patient's own medicine list.** Each medicine gets a heat-risk tag (27 drug classes, from CDC Heat & Medications guidance and the sick-day consensus of Watson et al. 2023).
 2. **The city's heat forecast.** The live 3-day forecast (Open-Meteo) is compared with that city's own summer: each city's 90th, 95th and 97.5th percentiles of daily maximum temperature, 2021–2025. When a very hot day is coming, a heads-up goes out the day before.
-3. **A one-minute home check.** Weight against usual weight, dizziness, fluids, vomiting or diarrhoea, fever and confusion, plus blood pressure and pulse if a cuff is available.
+3. **A one-minute home check.** Weight against usual weight, dizziness, fluids, vomiting or diarrhoea, fever and confusion, plus blood pressure if a cuff is available, and the pulse from the cuff or a smartwatch.
 
 The result is one colour a day:
 
@@ -24,6 +24,12 @@ The result is one colour a day:
 - **Emergency** — call 997.
 
 The app never stops a medicine. Every medicine decision stays with the pharmacist or doctor.
+
+## Uses
+
+- **At home.** Older adults on medicines that raise heat risk, in hot cities through the summer, with the family and the primary-care pharmacist.
+- **Hajj season.** Aimed at older pilgrims and pilgrims on heat-sensitive medicines, to prevent heat stress: long walks and long standing in the sun at the holy sites raise its risk. The app follows the heat in Makkah day by day and gives the pilgrim, the companion and the campaign's health team one colour a day.
+- **Smartwatch.** In the daily check, **Read pulse from smartwatch** connects over Web Bluetooth to a watch that broadcasts heart rate (the standard Bluetooth Heart Rate service), takes the median of up to 8 readings and puts it in the pulse field, so a resting pulse of 100 or more counts without a BP cuff. It works in Chrome on Android and on computers. On iPhone, or with a watch that does not broadcast heart rate, the pulse shown on the watch is typed in. Watch readings are approximate; when in doubt, the pulse is taken by hand.
 
 > Demo for judging only. **Not for clinical use.** All patients are fictional. No real patient data is used anywhere in this repository.
 
@@ -88,5 +94,6 @@ python3 make_series.py && node load13.js   # needs the Meteostat files m_<statio
 - Real SMS or app alerts to the family and the pharmacist. Alerts are simulated in the demo.
 - Accounts and secure data storage.
 - Escalation when a red is not called back.
+- Reading Apple Health or Android Health Connect data, for watches that do not broadcast heart rate over Bluetooth.
 
 © 2026 Dhill Team (Umm Al-Qura University). Shared for MEDATHON 2026 judging. Not licensed for reuse or clinical use.
